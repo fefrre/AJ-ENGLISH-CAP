@@ -1,18 +1,10 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "export",  // <--- EL COMANDO MÁGICO. Genera HTML puro.
+  images: {
+    unoptimized: true, // Obligatorio porque SiteGround no optimiza imágenes al vuelo como Vercel.
+  },
+  trailingSlash: true, // Recomendado para que las rutas funcionen bien (/precio/ en vez de /precio.html)
+};
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ]),
-]);
-
-export default eslintConfig;
+export default nextConfig;
